@@ -28,8 +28,9 @@ $app->withServiceProviders([
     RouteServiceProvider::class,
     ViewServiceProvider::class,
     ErrorHandlerServiceProvider::class,
-    AuthServiceProvider::class,
+    // The session has to be started before authentication reads it
     SessionServiceProvider::class,
+    AuthServiceProvider::class,
     DebugBarServiceProvider::class,
     WebServiceProvider::class,
 

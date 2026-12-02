@@ -84,14 +84,14 @@ If you prefer manual control:
 
 **Enable dev mode:**
 ```bash
-php8.5 /usr/local/bin/composer config repositories.local '{"type": "path", "url": "../framework", "options": {"symlink": true}}'
+php8.6 /usr/local/bin/composer config repositories.local '{"type": "path", "url": "../framework", "options": {"symlink": true}}'
 rm -rf vendor composer.lock
-php8.5 /usr/local/bin/composer install
+php8.6 /usr/local/bin/composer install
 ```
 
 **Disable dev mode:**
 ```bash
-php8.5 /usr/local/bin/composer config --unset repositories.local
+php8.6 /usr/local/bin/composer config --unset repositories.local
 rm -rf vendor composer.lock
-php8.5 /usr/local/bin/composer install
+php8.6 /usr/local/bin/composer install
 ```

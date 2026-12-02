@@ -24,7 +24,7 @@ This application demonstrates:
 
 ### 🔄 **Data Handling**
 - **Form Requests (DTOs)** with automatic validation
-- **Type-safe data transfer** using PHP 8.5 property hooks
+- **Type-safe data transfer** using PHP property hooks
 - **Union type support** (string|array|null)
 - **Automatic hydration** from HTTP requests
 
@@ -40,7 +40,7 @@ This application demonstrates:
 - **Automatic migration runner**
 - **Data seeding**
 
-### ⚙️ **PHP 8.5 Features**
+### ⚙️ **PHP 8.6 Features**
 - **Property hooks** for computed properties
 - **Asymmetric visibility** - `public protected(set)`
 - **Attributes** for routing and relationships
@@ -58,7 +58,7 @@ cd my-app
 Run the interactive installation command:
 
 ```bash
-php8.5 bin/larafony build:notes
+php8.6 bin/larafony build:notes
 ```
 
 The installer will:
@@ -198,7 +198,7 @@ public function store(CreateNoteDto $dto): ResponseInterface
 
 ## Requirements
 
-- PHP 8.5 or higher
+- PHP 8.6 or higher
 - MySQL/PostgreSQL/SQLite
 - Composer
 

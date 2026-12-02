@@ -15,7 +15,7 @@ class NoteSeeder
         $notes = [
             [
                 'title' => 'Welcome to Larafony Framework',
-                'content' => 'Larafony is a modern PHP 8.5 framework built from scratch with PSR standards at its core.',
+                'content' => 'Larafony is a modern PHP 8.6 framework built from scratch with PSR standards at its core.',
                 'user_id' => 1,
                 'tag_ids' => [3, 4], // larafony, framework
             ],

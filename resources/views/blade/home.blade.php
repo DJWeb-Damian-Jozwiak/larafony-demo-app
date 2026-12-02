@@ -7,12 +7,12 @@
     <div style="background: white; padding: 30px; border-radius: 6px; margin-bottom: 20px;">
         <h2 style="color: #34495e; font-size: 1.5rem; margin-bottom: 15px;">Quick Start</h2>
         <p style="font-size: 1.1rem; color: #555; margin-bottom: 20px;">
-            Welcome to the Larafony Framework demo application! This app showcases modern PHP 8.5 features including:
+            Welcome to the Larafony Framework demo application! This app showcases modern PHP 8.6 features including:
         </p>
 
         <ul style="list-style: none; padding: 0; margin: 20px 0;">
             <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
-                <strong>⚡ PHP 8.5 Pipe Operator</strong> - Clean data transformation pipelines
+                <strong>⚡ PHP 8.6 Pipe Operator</strong> - Clean data transformation pipelines
             </li>
             <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
                 <strong>🎯 Attribute-Based Routing</strong> - Routes defined with <code>#[Route]</code> attributes
@@ -70,7 +70,7 @@
 
     <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 2px solid #dee2e6;">
         <p style="color: #6c757d; font-size: 0.9rem;">
-            Built with ❤️ using Larafony Framework • PHP 8.5
+            Built with ❤️ using Larafony Framework • PHP 8.6
         </p>
     </div>
 </div>

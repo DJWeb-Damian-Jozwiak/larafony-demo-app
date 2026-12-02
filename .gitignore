@@ -2,6 +2,8 @@
 .env
 /storage/logs/*
 /storage/cache/*
+!/storage/cache/blade/
+/storage/cache/blade/*
 !.gitkeep
 composer.lock
 composer.local.json

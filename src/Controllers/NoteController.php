@@ -11,7 +11,6 @@ use App\Models\User;
 use App\DTOs\CreateNoteDto;
 use Larafony\Framework\Auth\Auth;
 use Larafony\Framework\Cache\Cache;
-use Larafony\Framework\Database\Base\Query\Enums\OrderDirection;
 use Larafony\Framework\Routing\Advanced\Attributes\Middleware;
 use Larafony\Framework\Routing\Advanced\Attributes\Route;
 use Larafony\Framework\Web\Controller;
@@ -31,7 +30,7 @@ class NoteController extends Controller
         $notes = $cache->remember('notes.recent', 260, function () {
             $notes = Note::query()
                 ->with(['user', 'tags'])
-                ->orderBy('created_at', OrderDirection::DESC)
+                ->orderBy('created_at', \SortDirection::Descending)
                 ->limit(10)
                 ->get();
             return array_map(fn(Note $note) => (object)$note->toArray(), $notes);

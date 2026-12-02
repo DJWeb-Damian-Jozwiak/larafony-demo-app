@@ -52,7 +52,7 @@ $warmer
     // Recent notes (frequently accessed on homepage)
     ->register(
         key: 'notes.recent',
-        callback: fn() => Note::orderBy('created_at', 'desc')
+        callback: fn() => Note::orderBy('created_at', \SortDirection::Descending)
             ->limit(10)
             ->get()
             ->toArray(),

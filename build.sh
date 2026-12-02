@@ -1,13 +1,13 @@
 #!/bin/bash
 
 ################################################################################
-# PHP 8.5 Redis & Memcached Extension Builder
+# PHP 8.6 Redis & Memcached Extension Builder
 #
-# This script builds PHP extensions from source for PHP 8.5 RC
+# This script builds PHP extensions from source for PHP 8.6 RC
 # Required because official builds don't exist yet for RC versions
 #
 # Prerequisites:
-#   - PHP 8.5 installed (php8.5 binary available)
+#   - PHP 8.6 installed (php8.6 binary available)
 #   - Build tools: gcc, make, autoconf, pkg-config
 #   - Development libraries: libmemcached-dev, zlib1g-dev
 #
@@ -31,10 +31,10 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # Configuration
-PHP_VERSION="8.5"
-PHP_BIN="php8.5"
-PHPIZE_BIN="phpize8.5"
-PHP_CONFIG_BIN="php-config8.5"
+PHP_VERSION="8.6"
+PHP_BIN="php8.6"
+PHPIZE_BIN="phpize8.6"
+PHP_CONFIG_BIN="php-config8.6"
 
 # Extension versions
 REDIS_VERSION="6.3.0"
@@ -83,9 +83,9 @@ check_prerequisites() {
 
     local missing=0
 
-    # Check PHP 8.5
+    # Check PHP 8.6
     if ! check_command "$PHP_BIN"; then
-        print_error "PHP 8.5 not found. Please install PHP 8.5 first."
+        print_error "PHP 8.6 not found. Please install PHP 8.6 first."
         missing=1
     else
         local php_version=$($PHP_BIN -r "echo PHP_VERSION;")
@@ -94,7 +94,7 @@ check_prerequisites() {
 
     # Check phpize
     if ! check_command "$PHPIZE_BIN"; then
-        print_error "phpize not found. Install php8.5-dev package."
+        print_error "phpize not found. Install php8.6-dev package."
         missing=1
     else
         print_success "phpize found"
@@ -102,7 +102,7 @@ check_prerequisites() {
 
     # Check php-config
     if ! check_command "$PHP_CONFIG_BIN"; then
-        print_error "php-config not found. Install php8.5-dev package."
+        print_error "php-config not found. Install php8.6-dev package."
         missing=1
     else
         print_success "php-config found"
@@ -132,7 +132,7 @@ check_prerequisites() {
         print_error "Missing prerequisites. Please install required packages:"
         echo ""
         echo "  sudo apt-get update"
-        echo "  sudo apt-get install -y php8.5-dev build-essential autoconf pkg-config libmemcached-dev zlib1g-dev"
+        echo "  sudo apt-get install -y php8.6-dev build-essential autoconf pkg-config libmemcached-dev zlib1g-dev"
         echo ""
         exit 1
     fi
@@ -346,7 +346,7 @@ build_memcached() {
 
 enable_extension() {
     local extension=$1
-    local ini_dir="/etc/php/8.5/mods-available"
+    local ini_dir="/etc/php/8.6/mods-available"
     local ini_file="${ini_dir}/${extension}.ini"
 
     print_info "Enabling ${extension} extension..."
@@ -360,13 +360,13 @@ enable_extension() {
     echo "extension=${extension}.so" | sudo tee "$ini_file" > /dev/null
 
     # Enable for CLI
-    if [ -d "/etc/php/8.5/cli/conf.d" ]; then
-        sudo ln -sf "$ini_file" "/etc/php/8.5/cli/conf.d/20-${extension}.ini" 2>/dev/null || true
+    if [ -d "/etc/php/8.6/cli/conf.d" ]; then
+        sudo ln -sf "$ini_file" "/etc/php/8.6/cli/conf.d/20-${extension}.ini" 2>/dev/null || true
     fi
 
     # Enable for FPM if exists
-    if [ -d "/etc/php/8.5/fpm/conf.d" ]; then
-        sudo ln -sf "$ini_file" "/etc/php/8.5/fpm/conf.d/20-${extension}.ini" 2>/dev/null || true
+    if [ -d "/etc/php/8.6/fpm/conf.d" ]; then
+        sudo ln -sf "$ini_file" "/etc/php/8.6/fpm/conf.d/20-${extension}.ini" 2>/dev/null || true
     fi
 
     print_success "${extension} extension enabled"
@@ -430,7 +430,7 @@ cleanup() {
 main() {
     clear
 
-    print_header "PHP 8.5 Extension Builder for Larafony Framework"
+    print_header "PHP 8.6 Extension Builder for Larafony Framework"
     echo ""
     echo "This script will build and install:"
     echo "  - phpredis v${REDIS_VERSION}"
